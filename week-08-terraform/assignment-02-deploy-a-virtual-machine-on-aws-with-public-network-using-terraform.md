@@ -154,6 +154,7 @@ Remove all AWS resources created by Terraform after completing the deployment an
 #### Screenshot 10 — Terminal showing successful `terraform destroy` completion
 
 [Assignment screenshot](screenshots/week8-2g.png)
+
 Ran Terraform destroy after confirmation to clean up resources.
 
 ---

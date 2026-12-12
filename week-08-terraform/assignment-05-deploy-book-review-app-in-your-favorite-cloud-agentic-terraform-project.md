@@ -8,8 +8,8 @@ Part of the DevOps Micro Internship (DMI) with Agentic AI
 
 **Full Name:** ANGELA .C. CHIBUIKE 
 **Cloud Platform:** AWS or Azure
-**GitHub Repository URL:** Add your repository URL here  
-**Public Application URL / Load-Balancer DNS:** Add the public URL or DNS here
+**GitHub Repository URL:** https://github.com/pravinmishraaws/book-review-app
+**Public Application URL / Load-Balancer DNS:** ' http://public-alb-1718771357.us-east-1.elb.amazonaws.com '
 
 ---
 
@@ -59,7 +59,7 @@ Add a screenshot showing the Architecture and Security Reviewer subagent configu
 
 Add a screenshot showing Terraform MCP connected and available.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5d.png)
 
 ---
 
@@ -225,7 +225,7 @@ Validate the Terraform configuration, review the execution plan using both Agent
 
 Add a screenshot showing successful `terraform validate` output.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5n.png)
 
 ---
 
@@ -233,7 +233,7 @@ Add your screenshot here.
 
 Add a screenshot showing the Terraform plan output.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5n2.png)
 
 ---
 
@@ -241,7 +241,7 @@ Add your screenshot here.
 
 Add a screenshot showing successful `terraform apply` completion.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5o.png)
 
 ---
 
@@ -257,7 +257,7 @@ Deploy and configure the Book Review App across the Web, Application, and Databa
 
 Add a screenshot showing the Book Review App homepage through the public endpoint.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5p.png)
 
 ---
 
@@ -265,7 +265,8 @@ Add your screenshot here.
 
 Add a screenshot showing successful login or authentication.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-q1.png)
+[Assignment screenshot](screenshots/week8-5q.png)
 
 ---
 
@@ -273,7 +274,7 @@ Add your screenshot here.
 
 Add a screenshot showing the book listing or book details.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5q.png)
 
 ---
 
@@ -281,7 +282,7 @@ Add your screenshot here.
 
 Add a screenshot showing the review functionality working successfully.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5r.png)
 
 ---
 
@@ -289,7 +290,7 @@ Add your screenshot here.
 
 Add a screenshot showing that the backend or API is working successfully.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5r.png)
 
 ---
 
@@ -297,11 +298,11 @@ Add your screenshot here.
 
 Add a screenshot showing successful database reads and writes.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5r.png)
 
 ## Public Application URL
 
-**Public Application URL / DNS:** Add the working public application URL or load-balancer DNS here
+**Public Application URL / DNS:** ' http://public-alb-1718771357.us-east-1.elb.amazonaws.com '
 
 ---
 
@@ -319,7 +320,7 @@ You do not need to submit your complete Claude Code conversation history. Includ
 
 Add a screenshot showing one useful example of AI-assisted Terraform generation or improvement.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5s.png)
 
 ---
 
@@ -327,7 +328,7 @@ Add your screenshot here.
 
 Add a screenshot showing one structured architecture or security review result.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5t.png)
 
 ---
 
@@ -335,7 +336,7 @@ Add your screenshot here.
 
 Add a screenshot showing one AI-assisted troubleshooting interaction based on collected evidence.
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week8-5u.png)
 
 ---
 
@@ -374,67 +375,85 @@ Reflect on the architecture, Terraform implementation, and Agentic AI workflow. 
 
 ### 1. Why did you separate the Web, Application, and Database tiers?
 
-Write your answer here.
+Separating the infrastructure into distinct tiers enforces a strict defense-in-depth and separation of concerns strategy. By isolating the frontend, backend business logic, and database, a security compromise or traffic spike in one layer does not automatically expose or compromise the others. It significantly limits the radius of potential failures or attacks.
 
 ### 2. Why is the Application Tier private?
 
-Write your answer here.
+The backend handles sensitive business logic. Making it private ensures people on the internet cannot access it directly. It only receives authenticated, balanced traffic routed through the internal load balancer.
 
 ### 3. Why is MySQL private?
 
-Write your answer here.
+The database holds persistent, sensitive application data. Keeping MySQL entirely private with no internet route or public accessibility prevents direct external threats and database attacks.
 
 ### 4. Why are multiple Availability Zones used?
 
-Write your answer here.
+Using multiple Availability Zones ensures high availability and fault tolerance. If an entire data center or power outage affects one Availability Zone, resources deployed in the secondary zone continue running, preventing total application downtime.
 
 ### 5. What is the difference between Multi-AZ/high availability and a read replica?
 
-Write your answer here.
+- Multi-AZ / High Availability provides automatic failover and redundancy. If the primary database instance fails or crashes, the cloud provider automatically promotes the standby replica in another AZ to maintain uptime.
+
+- Read Replica focuses on performance and scalability. It handles read-heavy queries by offloading read operations away from the primary database instance.
 
 ## Terraform
 
 ### 6. How did you divide your Terraform into modules?
 
-Write your answer here.
+The project was structured into logical, reusable functional boundaries:
+
+- Network Module: Manages the VPC, subnets across multiple AZs, Internet Gateway, and route tables.
+
+- Security Module: Manages tier-specific Security Groups and least-privilege access rules.
+
+- Load-Balancer Module: Provisions public and internal load balancers, listeners, and target groups.
+
+- Compute Module: Provisions the frontend and backend instances along with bootstrap configurations.
+
+- Database Module: Provisions the managed MySQL database, subnet groups, and read replicas.
 
 ### 7. How do the modules communicate through variables and outputs?
 
-Write your answer here.
+Modules help pass data between resources while maintaining clean interfaces:
+
+- Variables allow the root module to pass configuration settings (like VPC IDs, subnet IDs, or security group rules) down into child modules.
+
+- Outputs expose generated resource attributes (like subnet IDs or database endpoints) from child modules so the root module can capture them and pass them as inputs to other dependent modules.
+
 
 ### 8. What did you specifically check in `terraform plan`?
 
-Write your answer here.
+- I checked that Terraform was adding the right resources without accidentally deleting anything important, and ensured that the overall count of added, changed, or destroyed resources matched expectations. I also made sure no private backend or database servers were assigned public IP addresses. I also checked for correct distribution of resources across Availability Zones.
 
 ## Agentic AI
 
 ### 9. What was the purpose of `CLAUDE.md`?
 
-Write your answer here.
+It acted as the rulebook/core instruction manual for Claude Code. It defined project-specific constraints, told the AI how our 3-tier setup worked, which ports to use, secret-handling rules, validation standards, and the requirement for human approval before applying changes.
+
 
 ### 10. What work did the Terraform Engineer subagent perform?
 
-Write your answer here.
+The Terraform Engineer subagent assisted with architecture planning, designing modules, writing initial HCL resource configurations, structuring variables and outputs, establishing module relationships, and resolving syntax or validation errors.
 
 ### 11. What did the Architecture and Security Reviewer identify?
 
-Write your answer here.
+The Architecture and Security Reviewer audited configurations for security and design flaws, specifically checking for unintended public exposure, missing private subnet isolation, overly broad security group ingress rules, secret leakage risks, and proper load-balancer placement.
 
 ### 12. Why did you use Terraform MCP instead of relying only on Claude's existing Terraform knowledge?
 
-Write your answer here.
+Because Terraform tools update often. Terraform MCP provided direct access to current, up-to-date provider documentation, resource arguments, and module style guidelines. This prevented reliance on potentially outdated pre-training knowledge and ensured that resource blocks matched current provider schemas.
 
 ### 13. What was the purpose of your validation hooks?
 
-Write your answer here.
+They ran automatic checks (like code formatting and validation tests) whenever changes were made. This caught simple mistakes early before any infrastructure changes were attempted.
 
 ### 14. Describe one real issue Claude helped you troubleshoot.
 
-Write your answer here.
+Claude helped analyze connection errors between the backend application and the database by checking the security group firewall rules. It traced the issue to missing port 3306 access and helped fix the configuration so the backend could successfully talk to MySQL.
 
 ### 15. Describe one recommendation you reviewed, modified, or rejected instead of accepting blindly.
 
-Write your answer here.
+Claude initially suggested a broad security group rule that allowed wider internal access than necessary. I modified the rule to restrict access strictly to the single Application Tier security group, ensuring it followed the principle of least privilege.
 
 ---
 
@@ -448,7 +467,7 @@ Write the post in your own words, include at least one project image or other pr
 
 ## LinkedIn Post URL
 
-**LinkedIn Post URL:** Add your LinkedIn post URL here
+**LinkedIn Post URL:** [https://www.linkedin.com/posts/angela-chibuike_terraform-aws-infrastructureascode-ugcPost-7444425485335453696-vNDu?utm_source=share&utm_medium=member_desktop&rcm=ACoAADn-PSABhIre4cnftTYXk433XaYMG-l_k9Y]
 
 ---
 

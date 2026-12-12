@@ -6,10 +6,10 @@ Part of the DevOps Micro Internship (DMI) with Agentic AI
 
 ## Student Details
 
-**Full Name:** Add your full name here  
+**Full Name:** Angela Chinyere Chibuike
 **Cloud Platform Used:** AWS / Azure  
-**Server 1 URL:** `http://<SERVER_1_PUBLIC_IP>`  
-**Server 2 URL:** `http://<SERVER_2_PUBLIC_IP>`
+**Server 1 URL:** `http://135.119.48.130`  
+**Server 2 URL:** `http://172.173.95.241`
 
 ---
 
@@ -31,7 +31,7 @@ Create the required folders and files for the Ansible project.
 
 ### Screenshot 1 — Terminal or VS Code showing the complete `static-web` project structure
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3a.png)
 
 ---
 
@@ -45,8 +45,7 @@ Add both Ubuntu servers to the Ansible inventory.
 
 ### Screenshot 2 — Output of `ansible-inventory -i inventory.ini --graph` showing `web1` and `web2`
 
-Add your screenshot here.
-
+[Assignment screenshot](screenshots/week9-3b.png)
 ---
 
 ## Configuration File
@@ -54,7 +53,19 @@ Add your screenshot here.
 Copy and paste the complete contents of your `inventory.ini` file below:
 
 ```ini
-Add your inventory.ini content here.
+[web]
+172.173.95.241
+135.119.48.130
+
+[app]
+20.29.69.255
+
+[db]
+20.12.215.223
+
+[all:vars]
+ansible_user=azureuser
+ansible_ssh_private_key_file=~/.ssh/id_ed2****
 ```
 
 ---
@@ -69,7 +80,7 @@ Confirm that the Ansible controller can connect to both servers.
 
 ### Screenshot 3 — Ansible ping output showing `SUCCESS` and `pong` for both servers
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3c.png)
 
 ---
 
@@ -83,7 +94,7 @@ Download `index.html` to the Ansible controller and personalize the website with
 
 ### Screenshot 4 — Edited `files/index.html` showing the footer line with your full name
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3d.png)
 
 ---
 
@@ -98,7 +109,60 @@ Create a single Ansible playbook containing separate plays for installation, dep
 Copy and paste the complete contents of your `site.yml` file below:
 
 ```yaml
-Add your site.yml content here.
+# PLAY 1: Install and configure Web server (Nginx)
+- name: Install and configure Nginx
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Ensure nginx is running and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+
+# PLAY 2: Deploy Website (Static Content)
+- name: Deploy static website
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Copy index.html to web server
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        mode: '0644'
+      notify: Restart nginx
+
+  handlers:
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
+
+
+# PLAY 3: Verify Deployment
+- name: Verify website is live from controller
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Check website response
+      uri:
+        url: "http://{{item}}"
+        status_code: 200
+      loop: "{{ groups['web'] }}"
 ```
 
 ---
@@ -113,7 +177,7 @@ Check the playbook for YAML or Ansible syntax errors before running it.
 
 ### Screenshot 5 — Successful syntax-check output showing `playbook: site.yml`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3e.png)
 
 ---
 
@@ -127,13 +191,13 @@ Install Nginx, deploy the website, and verify both servers in one playbook run.
 
 ### Screenshot 6 — Play 3 verification showing HTTP `200` for both servers
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3f.png)
 
 ---
 
 ### Screenshot 7 — Final play recap showing `unreachable=0` and `failed=0` for `web1`, `web2`, and `localhost`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3f.png)
 
 ---
 
@@ -147,7 +211,7 @@ Run the playbook again and confirm that it does not make unnecessary changes.
 
 ### Screenshot 8 — Second playbook run showing the play recap with `changed=0`, `unreachable=0`, and `failed=0` for both web servers
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3g.png)
 
 ---
 
@@ -161,19 +225,20 @@ Confirm that the static website is accessible from both public IP addresses.
 
 ### Screenshot 9 — `curl -I` output showing HTTP `200 OK` from both servers
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3h1.png)
+[Assignment screenshot](screenshots/week9-3h2.png)
 
 ---
 
 ### Screenshot 10 — Browser showing the website from Server 1 with the public IP and your full name visible
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3i.png)
 
 ---
 
 ### Screenshot 11 — Browser showing the website from Server 2 with the public IP and your full name visible
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-3j.png)
 
 ---
 
@@ -182,8 +247,8 @@ Add your screenshot here.
 Add both deployed website URLs below:
 
 ```text
-Server 1: http://<SERVER_1_PUBLIC_IP>
-Server 2: http://<SERVER_2_PUBLIC_IP>
+Server 1: http://135.119.48.130 
+Server 2: http://172.173.95.241
 ```
 
 ---
@@ -199,7 +264,34 @@ Document how the project works and record what you learned.
 Copy and paste the complete contents of your `README.md` file below:
 
 ```markdown
-Add your README.md content here.
+
+# Multi-Play Ansible Static Website Deployment
+
+## Project Overview
+
+This project demonstrates how to use Ansible to install Nginx and deploy a static website to two Ubuntu servers. A multi-play playbook handles installation, website deployment, and HTTP verification.
+
+## Environment
+
+- Cloud platform: Azure
+- Operating system: Ubuntu 22.04 LTS
+- Number of managed servers: 2
+- Web server: Nginx
+
+## How to Run the Playbook
+
+First, activate the Python virtual environment:
+
+source <path-to-your-virtual-environment>/bin/activate eg. .venv/bin/activate 
+
+Validate the playbook:
+
+ansible-playbook -i inventory.ini site.yml --syntax-check
+
+Run the playbook:
+
+ansible-playbook -i inventory.ini site.yml
+
 ```
 
 ---
@@ -212,13 +304,13 @@ Add your README.md content here.
 
 Paste your LinkedIn post URL here:
 
-`Add your URL here`
+`https://www.linkedin.com/posts/angela-chibuike_last-week-i-worked-hands-on-with-%F0%9D%97%94%F0%9D%97%BB%F0%9D%98%80%F0%9D%97%B6%F0%9D%97%AF%F0%9D%97%B9%F0%9D%97%B2-ugcPost-7447360025326587904-V7q-?utm_source=share&utm_medium=member_desktop&rcm=ACoAADn-PSABhIre4cnftTYXk433XaYMG-l_k9Y  `
 
 ---
 
 ### Screenshot — Published LinkedIn post
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2n.png)
 
 ---
 
@@ -228,37 +320,50 @@ Answer the following in your own words:
 
 **1. What issue did you face while completing this assignment, and how did you fix it?**
 
-Add your answer here.
+Issues faced:
+- Playbook verification failed due to an undefined variable (ansible_host) in the inventory.ini.
+- The index.html file was initially left empty/missing content, causing the web server to return an empty response.
+
+Solutions / Fix:
+- Updated the playbook to properly reference hosts in the web group.
+- Added the missing content to files/index.html and re-ran the playbook to redeploy the website.
+- Re-executed the Ansible playbook to apply changes and verified successful deployment.
+
 
 ---
 
 **2. What did you learn from this assignment?**
 
-Add your answer here.
+- Learnt how to write a playbook from Ansible documentation
+- Learned how a single Ansible playbook can contain multiple plays, each targeting different hosts or roles (e.g., web, handlers,etc).
+- Understood how multi-play structure helps separate responsibilities like provisioning, deployment, and verification.
+- Learned that each play runs independently, allowing better organization and clearer debugging when issues occur in the real DevOps pipeline.
 
 ---
 
 **3. Why is it useful to split installation, deployment, and verification into separate plays?**
 
-Add your answer here.
+Separating installation, deployment and verification into different plays makes the playbook easier to organise, understand, maintain, and troubleshoot.
 
 ---
 
 **4. What is one benefit of using the Ansible `copy` module instead of cloning the website directly from Git on every managed server?**
 
-Add your answer here.
+The copy module transfers website files directly from the controller to managed servers. It also avoids having to clone the website repository separately on every server.
 
 ---
 
 **5. What does idempotency mean in this assignment?**
 
-Add your answer here.
+Idempotency means running the playbook repeatedly produces the same desired result without unnecessary changes. The second run should show changed=0 when everything is already configured correctly.
+
+Even though, it doesn't show in my screenshot above due to not taking the screenshot when I carried out the test, however my idempotency tests aligned i.e. changed = 0.
 
 ---
 
 **6. What does the Ansible `uri` module verify in Play 3?**
 
-Add your answer here.
+The URI module sends HTTP requests to both web servers to check whether the websites are accessible. An HTTP status code of 200 confirms that the requests were successful.
 
 ---
 

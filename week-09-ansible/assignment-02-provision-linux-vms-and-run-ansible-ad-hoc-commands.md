@@ -24,19 +24,18 @@ This project will use the Git repository and Ansible controller prepared in Assi
 
 #### Screenshot 1 — Terminal showing the complete `ansible-adhoc-lab` project structure
 
-Add your screenshot here.
-
+[Assignment screenshot](screenshots/week9-2a.png)
 ---
 
 #### Screenshot 2 — Terminal showing `git status --short` with the new project files and updated `.gitignore`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2b.png)
 
 ---
 
 ### Notes
 
-Add your task notes here.
+The project files was created/ set up and git initialized.
 
 ---
 
@@ -57,25 +56,25 @@ Do not configure both providers for this assignment.
 
 #### Screenshot 3 — Terraform configuration showing the three or four server roles and the `for_each` or `count` implementation
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2c.png)
 
 ---
 
 #### Screenshot 4 — Terraform configuration showing SSH restricted to the controller IP and HTTP allowed only for web hosts
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2d.png)
 
 ---
 
 #### Screenshot 5 — Terraform output configuration showing how public IP addresses are associated with the server roles
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2e.png)
 
 ---
 
 ### Notes
 
-Add your task notes here.
+I kept the Terraform configuration in a single main.tf file for simplicity and convenience. Since this is a small project, having the provider, VM resources, network security rules, and outputs in one place made the configuration easier to manage, review, and troubleshoot without affecting its functionality.
 
 ---
 
@@ -89,25 +88,26 @@ Initialize and validate the Terraform configuration, review the execution plan, 
 
 #### Screenshot 6 — Final `terraform apply` output showing `Apply complete`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2f.png)
 
 ---
 
 #### Screenshot 7 — `terraform output public_ips` showing the role-to-IP mapping for all three or four VMs
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2f.png)
 
 ---
 
 #### Screenshot 8 — Azure Portal or AWS Management Console showing all three or four VMs in the `Running` state, with their role-based names visible
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2f1.png)
+[Assignment screenshot](screenshots/week9-2f2.png)
 
 ---
 
 ### Notes
 
-Add your task notes here.
+Terraform apply was completed successfully, and the outputs ( public IP addresses) was gotten. The azure console also reflected the four running servers with their role based names, however I forgot to take screenshot 8 before destroying the resources.
 
 ---
 
@@ -121,13 +121,14 @@ Verify that each managed VM can be accessed from the Ansible controller using SS
 
 #### Screenshot 9 — Terminal showing successful SSH hostname output from all VMs
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2f1.png)
+[Assignment screenshot](screenshots/week9-2f2.png)
 
 ---
 
 ### Notes
 
-Add your task notes here.
+VMs accessible using SSH key-based authentication.
 
 ---
 
@@ -143,19 +144,19 @@ The inventory allows Ansible to run commands against all servers, or only specif
 
 #### Screenshot 10 — `inventory.ini` showing the `web`, `app`, and `db` groups
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2g.png) 
 
 ---
 
 #### Screenshot 11 — Output of `ansible-inventory -i inventory.ini --graph`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2h.png)
 
 ---
 
 ### Notes
 
-Add your task notes here.
+Created  inventory.ini mapping  IPs to groups using set roles.
 
 ---
 
@@ -171,43 +172,42 @@ This task proves that the inventory is working and that Ansible can control mult
 
 #### Screenshot 12 — Output of `ansible all -i inventory.ini -m ping`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2i.png)
 
 ---
 
 #### Screenshot 13 — Output of `ansible all -i inventory.ini -m command -a "uptime"`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2j.png)
 
 ---
 
 #### Screenshot 14 — Output of `ansible web -i inventory.ini -m apt -a "name=nginx state=present update_cache=yes" --become`
 
-Add your screenshot here.
-
+[Assignment screenshot](screenshots/week9-2k.png)
 ---
 
 #### Screenshot 15 — Output of `ansible web -i inventory.ini -m service -a "name=nginx state=started enabled=yes" --become`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2l.png)
 
 ---
 
 #### Screenshot 16 — Output of `ansible all -i inventory.ini -m apt -a "name=htop state=present update_cache=yes" --become`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2m.png)
 
 ---
 
 #### Screenshot 17 — Output of `ansible web -i inventory.ini -m command -a "systemctl is-active nginx"`
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2l.png)
 
 ---
 
 ### Notes
 
-Add your task notes here.
+Ran Adhoc commands, all were successful.
 
 ---
 
@@ -219,13 +219,13 @@ Add your task notes here.
 
 Paste your LinkedIn post URL here:
 
-`Add your URL here`
+`https://www.linkedin.com/posts/angela-chibuike_last-week-i-worked-hands-on-with-%F0%9D%97%94%F0%9D%97%BB%F0%9D%98%80%F0%9D%97%B6%F0%9D%97%AF%F0%9D%97%B9%F0%9D%97%B2-ugcPost-7447360025326587904-V7q-?utm_source=share&utm_medium=member_desktop&rcm=ACoAADn-PSABhIre4cnftTYXk433XaYMG-l_k9Y `
 
 ---
 
 #### Screenshot — Published LinkedIn post
 
-Add your screenshot here.
+[Assignment screenshot](screenshots/week9-2n.png)
 
 ---
 
@@ -235,37 +235,36 @@ Answer the following in your own words:
 
 **1. What is the purpose of an Ansible inventory file?**
 
-Add your answer here.
+It defines the servers Ansible will manage and how they are grouped.
 
 ---
 
 **2. What is the difference between the `web`, `app`, and `db` groups in your inventory?**
 
-Add your answer here.
+web contains web servers, app contains application servers, and db contains database servers.
 
 ---
 
 **3. What does the Ansible `ping` module verify?**
 
-Add your answer here.
-
+It checks whether Ansible can connect to a managed server and communicate with it.
 ---
 
 **4. Why do package installation commands require `--become`?**
 
-Add your answer here.
+Because installing packages usually requires administrator privileges.
 
 ---
 
 **5. When would you use an ad-hoc command instead of a playbook?**
 
-Add your answer here.
+For quick, one-time tasks such as checking connectivity or server status.
 
 ---
 
 **6. What is one challenge you faced while setting up SSH or inventory, and how did you fix it?**
 
-Add your answer here.
+I encountered an SSH access issue and fixed it by properly copying SSH keys into WSL and setting correct permissions.
 
 ---
 
